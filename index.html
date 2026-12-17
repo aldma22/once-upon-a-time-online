@@ -149,15 +149,7 @@ body.offline::before{content:"인터넷 연결이 끊겼어요. 다시 연결되
    Firebase 콘솔의 firebaseConfig 값을 아래 null 자리에 통째로 붙여 넣으세요.
    예) const FIREBASE_CONFIG = { apiKey: "...", authDomain: "...", databaseURL: "https://...", projectId: "...", appId: "..." };
    databaseURL 줄이 꼭 있어야 해요. null로 두면 혼자 하기·크롬북 한 대 모드만 쓸 수 있어요. */
-const FIREBASE_CONFIG = {
-  apiKey: "AIzaSyD6nZtBF_z1FqcKb3HBncYdOotd8TTejXQ",
-  authDomain: "once-upon-a-time-3ec4b.firebaseapp.com",
-  databaseURL: "https://once-upon-a-time-3ec4b-default-rtdb.asia-southeast1.firebasedatabase.app",
-  projectId: "once-upon-a-time-3ec4b",
-  storageBucket: "once-upon-a-time-3ec4b.firebasestorage.app",
-  messagingSenderId: "179136056390",
-  appId: "1:179136056390:web:ac4c63421476f385c20e47"
-};
+const FIREBASE_CONFIG = { apiKey: "...", authDomain: "...", databaseURL: "https://...", projectId: "...", appId: "..." };
 {
 const CAT={'인물':{c:'#e4572e',i:'p'},'장소':{c:'#2f80c9',i:'h'},'물건':{c:'#d38b00',i:'k'},'사건':{c:'#8a4fd0',i:'b'},'특징':{c:'#d6447f',i:'s'}};
 const ICON={p:'<circle cx="12" cy="7.5" r="4.5"/><path d="M3 22c0-5 4-8.5 9-8.5s9 3.5 9 8.5z"/>',h:'<path d="M2 11 12 2l10 9h-3v11h-5v-6h-4v6H5V11z"/>',k:'<circle cx="7.5" cy="7.5" r="5.5"/><rect x="11" y="9" width="3.6" height="14" rx="1" transform="rotate(-45 12.8 16)"/>',b:'<path d="M13 1 3 14h7l-2 9 11-14h-7z"/>',s:'<path d="M12 1l2.8 8.2L23 12l-8.2 2.8L12 23l-2.8-8.2L1 12l8.2-2.8z"/>'};
@@ -194,7 +186,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const norm=s=>String(s??'').replace(/\s+/g,'');
 const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const has=(t,n)=>{let s=norm(t);for(const w of n.x||[])s=s.split(w).join('');return n.k.some(k=>s.includes(norm(k)))};
-const KEY='onceupon-story-v3';
+const KEY=(typeof FIREBASE_CONFIG==='object'&&FIREBASE_CONFIG&&FIREBASE_CONFIG.databaseURL)?'onceupon-online-v3':'onceupon-story-v3';
 const PID=(()=>{try{let p=localStorage.getItem('onceupon-pid');if(!p){p=Math.random().toString(36).slice(2,10);localStorage.setItem('onceupon-pid',p)}return p}catch(e){return Math.random().toString(36).slice(2,10)}})();
 const fresh=()=>({mode:'local',room:null,phase:'start',setup:{n:1,names:['','','',''],online:false,oname:'',code:''},title:'',P:[],cur:0,handoff:false,deck:[],scenes:[],twist:null,twistDeck:[],endPool:[],sel:[],draft:'옛날 옛적에, ',final:'',editing:-1,pending:null,winner:null,showEnd:false,withBy:false});
 const load=()=>{try{const v=JSON.parse(localStorage.getItem(KEY));return v&&v.phase?v:null}catch(e){return null}};
